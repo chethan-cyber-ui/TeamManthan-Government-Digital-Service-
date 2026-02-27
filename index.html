@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGDSIA — Government Digital Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mystyle.css">
+</head>
+<body>
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-badge">🏛️</div>
+      <div class="logo-name">GOV<span>ASST</span></div>
+      <span style="color:var(--muted);font-weight:400;font-size:12px;font-family:'DM Mono',monospace;margin-left:4px;"></span>
+    </div>
+    <div class="header-right">
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        SYSTEM ONLINE
+      </div>
+      <div class="icon-btn" title="Notifications" onclick="showNotif()">🔔</div>
+      <div class="user-avatar">M</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div style="padding:0 16px;margin-bottom:20px;">
+      <div style="background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(0,212,255,0.04));border:1px solid rgba(0,212,255,0.2);border-radius:12px;padding:14px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Citizen ID</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--text);">MANTHAN</div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);margin-top:2px;">CIT-2024-847391</div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <div style="flex:1;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.2);border-radius:6px;padding:5px 8px;text-align:center;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;">Tax Status</div>
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--green);">Compliant</div>
+          </div>
+          <div style="flex:1;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.2);border-radius:6px;padding:5px 8px;text-align:center;">
+            <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;">Open Cases</div>
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--gold);">3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-label">SERVICES</div>
+    <div class="sidebar-section">
+      <div class="nav-item active" onclick="setActive(this)">
+        <span class="nav-icon">💬</span> AI Assistant
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">📋</span> My Applications
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">💰</span> Tax Services
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🏥</span> Social Benefits
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">⚖️</span> Legal Processes
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🏢</span> Business Compliance
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">📄</span> Documents
+      </div>
+    </div>
+
+    <div class="sidebar-label">TRACKING</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🔍</span> Track Application
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">📅</span> Appointments
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <span class="nav-icon">🔔</span> Notifications
+        <span class="nav-badge">5</span>
+      </div>
+    </div>
+
+    <div class="quick-stats">
+      <div class="quick-stats-title">ACTIVITY SUMMARY</div>
+      <div class="stat-row">
+        <span class="stat-label">Last Login</span>
+        <span class="stat-value accent">Today, 09:14</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Tax Year</span>
+        <span class="stat-value">2024–25</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Pending Docs</span>
+        <span class="stat-value gold">2 required</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Refund Status</span>
+        <span class="stat-value green">Processing</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT -->
+  <main>
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">AI Assistant — Government Services</div>
+        <div class="chat-subtitle">Helping you navigate digital services with ease · Secure &amp; Private</div>
+      </div>
+      <div class="chat-actions">
+        <div class="icon-btn" title="Clear chat" onclick="clearChat()">🗑️</div>
+        <div class="icon-btn" title="Download transcript">⬇️</div>
+        <div class="icon-btn" title="Settings">⚙️</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <!-- WELCOME -->
+      <div class="message" id="welcomeMsg">
+        <div class="msg-avatar ai">🏛️</div>
+        <div class="msg-content">
+          <div class="msg-sender">GOVERNMENT ASSISTANT · SECURE SESSION</div>
+          <div class="msg-bubble ai">
+            <div class="welcome-banner">
+              <div class="welcome-icon">🏛️</div>
+              <div class="welcome-title">Welcome back <span>MANTHAN</span></div>
+              <div class="welcome-desc">I'm your AI government services assistant. I can help you navigate tax filings, track applications, access social benefits, handle compliance matters, and much more.</div>
+              <div class="capability-grid">
+                <div class="cap-card" onclick="sendSuggestion('Check my tax refund status')">
+                  <span class="cap-icon">💰</span>
+                  <div class="cap-title">Tax Services</div>
+                  <div class="cap-desc">File returns, check refunds, manage assessments</div>
+                </div>
+                <div class="cap-card" onclick="sendSuggestion('Track my passport application APP-2024-9812')">
+                  <span class="cap-icon">🔍</span>
+                  <div class="cap-title">Track Applications</div>
+                  <div class="cap-desc">Real-time status updates on all submissions</div>
+                </div>
+                <div class="cap-card" onclick="sendSuggestion('What social benefits am I eligible for?')">
+                  <span class="cap-icon">🏥</span>
+                  <div class="cap-title">Social Benefits</div>
+                  <div class="cap-desc">Eligibility checks, claims, and payments</div>
+                </div>
+                <div class="cap-card" onclick="sendSuggestion('Show me my pending documents and deadlines')">
+                  <span class="cap-icon">📋</span>
+                  <div class="cap-title">Compliance</div>
+                  <div class="cap-desc">Documents, deadlines, and regulatory filings</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="suggestions" id="suggestions">
+      <div class="chip" onclick="sendSuggestion(this.textContent)">📊 Check tax refund</div>
+      <div class="chip" onclick="sendSuggestion(this.textContent)">🛂 Track passport application</div>
+      <div class="chip" onclick="sendSuggestion(this.textContent)">🏥 Social benefit eligibility</div>
+      <div class="chip" onclick="sendSuggestion(this.textContent)">📄 Pending documents</div>
+      <div class="chip" onclick="sendSuggestion(this.textContent)">📅 Book appointment</div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <div class="input-extras">
+          <div class="attach-btn" title="Attach document">📎</div>
+          <div class="attach-btn" title="ID verification">🪪</div>
+        </div>
+        <textarea id="userInput" rows="1" placeholder="Ask anything about government services, applications, taxes, benefits…" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" onclick="sendMessage()" title="Send">➤</button>
+      </div>
+      <div class="input-footer">
+        <span class="input-hint">🔒 End-to-end encrypted · Session ID: SES-847391-A</span>
+        <span class="input-hint">Press Enter to send</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const responses = {
+  tax: {
+    keywords: ['tax', 'refund', 'return', 'income', 'filing', 'ita'],
+    reply: `Your <strong>Tax Year 2024–25</strong> refund is currently being processed. Here's a summary:`,
+    card: {
+      type: 'status',
+      title: 'Income Tax Refund — AY 2024–25',
+      badge: 'processing',
+      badgeText: 'PROCESSING',
+      steps: [
+        { label: 'Filed', status: 'done' },
+        { label: 'Verified', status: 'done' },
+        { label: 'Processing', status: 'active' },
+        { label: 'Dispatched', status: 'todo' },
+        { label: 'Credited', status: 'todo' }
+      ],
+      info: [
+        { label: 'Refund Amount', value: '₹ 24,580' },
+        { label: 'Filed On', value: '15 Jul 2024' },
+        { label: 'Assessment Year', value: '2024–25' },
+        { label: 'ETA', value: '5–7 working days' }
+      ]
+    },
+    suffix: `Your refund of <strong>₹24,580</strong> is expected within <strong>5–7 working days</strong>. You'll receive an SMS and email once it's credited to your registered bank account ending in ****4721.`,
+    actions: ['Download ITR Copy', 'Update Bank Details', 'Raise Grievance', 'View All Filings']
+  },
+  passport: {
+    keywords: ['passport', 'travel', 'app-2024', 'track'],
+    reply: `I found your passport application. Here's the current status:`,
+    card: {
+      type: 'status',
+      title: 'Passport Application — APP-2024-9812',
+      badge: 'processing',
+      badgeText: 'UNDER REVIEW',
+      steps: [
+        { label: 'Submitted', status: 'done' },
+        { label: 'Police Verification', status: 'done' },
+        { label: 'Printing', status: 'active' },
+        { label: 'Dispatched', status: 'todo' },
+        { label: 'Delivered', status: 'todo' }
+      ],
+      info: [
+        { label: 'Application No.', value: 'APP-2024-9812' },
+        { label: 'Applied On', value: '02 Nov 2024' },
+        { label: 'Type', value: 'Fresh · 10 Years' },
+        { label: 'Expected By', value: '10 Mar 2025' }
+      ]
+    },
+    suffix: `Your passport is currently at the <strong>printing stage</strong>. Police verification was completed on 18 Feb 2025. It will be dispatched via speed post once printed.`,
+    actions: ['Track Shipment', 'Contact Passport Office', 'Download Acknowledgement', 'Schedule Re-appointment']
+  },
+  benefit: {
+    keywords: ['benefit', 'social', 'eligible', 'scheme', 'welfare', 'pension'],
+    reply: `Based on your profile (income bracket, age, and employment status), here are the benefits you may be eligible for:`,
+    docList: [
+      { icon: '🏥', name: 'PM-JAY Health Cover', status: 'ok', statusText: 'ENROLLED' },
+      { icon: '🌾', name: 'PM-KISAN Subsidy', status: 'req', statusText: 'APPLY NOW' },
+      { icon: '👴', name: 'Old Age Pension', status: 'req', statusText: 'CHECK ELIGIBILITY' },
+      { icon: '🏠', name: 'PM Awas Yojana', status: 'ok', statusText: 'ENROLLED' },
+      { icon: '⚡', name: 'Ujjwala 2.0 Scheme', status: 'req', statusText: 'APPLY NOW' }
+    ],
+    suffix: `You are currently enrolled in 2 of 5 applicable schemes. I can help you apply for the remaining ones — just say which you'd like to start with.`,
+    actions: ['Apply for PM-KISAN', 'Check Pension Eligibility', 'View All Schemes', 'Upload Documents']
+  },
+  documents: {
+    keywords: ['document', 'pending', 'upload', 'deadline', 'required', 'submit'],
+    reply: `You have <strong>2 pending documents</strong> that require your attention before the deadline:`,
+    docList: [
+      { icon: '📄', name: 'Form 16 — FY 2024–25', status: 'req', statusText: '⚠ DUE: 31 Mar' },
+      { icon: '🏦', name: 'Bank Statement (6 months)', status: 'req', statusText: '⚠ DUE: 28 Feb' },
+      { icon: '🪪', name: 'Aadhaar — Linked', status: 'ok', statusText: '✓ VERIFIED' },
+      { icon: '🏠', name: 'Address Proof', status: 'ok', statusText: '✓ UPLOADED' },
+      { icon: '📸', name: 'Passport Photo', status: 'ok', statusText: '✓ VERIFIED' }
+    ],
+    suffix: `⚠️ Your bank statement is due <strong>tomorrow (28 Feb)</strong>. I can guide you through the upload process or send you a reminder. Would you like to proceed?`,
+    actions: ['Upload Form 16', 'Upload Bank Statement', 'Set Reminder', 'Get Help']
+  },
+  appointment: {
+    keywords: ['appointment', 'book', 'schedule', 'visit', 'office'],
+    reply: `I can help you schedule an appointment. Here are the next available slots at your nearest service center:`,
+    card: {
+      type: 'status',
+      title: 'Appointment Booking — District Service Center',
+      badge: 'pending',
+      badgeText: 'SELECT SLOT',
+      steps: [
+        { label: 'Select Date', status: 'active' },
+        { label: 'Choose Service', status: 'todo' },
+        { label: 'Confirm', status: 'todo' },
+        { label: 'Booked', status: 'todo' }
+      ],
+      info: [
+        { label: 'Center', value: 'City Hall, Block B' },
+        { label: 'Next Available', value: '01 Mar 2025, 10:30' },
+        { label: 'Mode', value: 'Walk-in / Online' },
+        { label: 'Duration', value: '30 min' }
+      ]
+    },
+    suffix: `Available slots: <strong>01 Mar (10:30 AM, 2:00 PM)</strong> and <strong>03 Mar (11:00 AM, 3:30 PM)</strong>. Shall I confirm the first available slot for you?`,
+    actions: ['Confirm 01 Mar, 10:30 AM', 'See All Slots', 'Choose Different Center', 'Online Service Instead']
+  },
+  default: {
+    reply: `I understand you're looking for assistance with government services. I can help with tax filings, application tracking, social benefits, legal compliance, and document management. Could you please be more specific about what you need? You can also try one of the quick options below.`,
+    actions: ['Check tax refund', 'Track application', 'View benefits', 'Pending documents']
+  }
+};
+
+function detectIntent(msg) {
+  const lower = msg.toLowerCase();
+  for (const [key, data] of Object.entries(responses)) {
+    if (key === 'default') continue;
+    if (data.keywords.some(k => lower.includes(k))) return key;
+  }
+  return 'default';
+}
+
+function buildSteps(steps) {
+  return steps.map(s => `
+    <div class="progress-step ${s.status}">
+      <div class="step-dot ${s.status}">${s.status === 'done' ? '✓' : s.status === 'active' ? '◉' : '·'}</div>
+      <div class="step-label">${s.label}</div>
+    </div>
+  `).join('');
+}
+
+function buildCard(card) {
+  if (!card) return '';
+  return `
+    <div class="status-card">
+      <div class="card-header">
+        <div class="card-title">${card.title}</div>
+        <div class="card-badge ${card.badge}">${card.badgeText}</div>
+      </div>
+      <div class="card-body">
+        <div class="progress-track">${buildSteps(card.steps)}</div>
+        <div class="info-grid">
+          ${card.info.map(i => `<div class="info-item"><div class="info-label">${i.label}</div><div class="info-value">${i.value}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildDocList(docs) {
+  if (!docs) return '';
+  return `<div class="doc-list">${docs.map(d => `
+    <div class="doc-item">
+      <span class="doc-icon">${d.icon}</span>
+      <span class="doc-name">${d.name}</span>
+      <span class="doc-status ${d.status}">${d.statusText}</span>
+    </div>`).join('')}</div>`;
+}
+
+function buildActions(actions) {
+  if (!actions) return '';
+  return `<div class="quick-actions">${actions.map(a => `<button class="quick-btn" onclick="sendSuggestion('${a}')">${a}</button>`).join('')}</div>`;
+}
+
+let isThinking = false;
+
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text || isThinking) return;
+  input.value = '';
+  autoResize(input);
+  addUserMessage(text);
+  showThinking();
+  await delay(1100 + Math.random() * 600);
+  removeThinking();
+  const intent = detectIntent(text);
+  addAIResponse(intent);
+}
+
+function sendSuggestion(text) {
+  document.getElementById('userInput').value = text;
+  sendMessage();
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'message user';
+  el.innerHTML = `
+    <div class="msg-avatar user">M</div>
+    <div class="msg-content">
+      <div class="msg-sender" style="text-align:right">MANTHAN · NOW</div>
+      <div class="msg-bubble user">${escapeHtml(text)}</div>
+    </div>`;
+  msgs.appendChild(el);
+  scrollBottom();
+}
+
+let thinkingEl;
+function showThinking() {
+  isThinking = true;
+  const msgs = document.getElementById('messages');
+  thinkingEl = document.createElement('div');
+  thinkingEl.className = 'message';
+  thinkingEl.innerHTML = `
+    <div class="msg-avatar ai">🏛️</div>
+    <div class="msg-content">
+      <div class="msg-sender">GOVERNMENT ASSISTANT</div>
+      <div class="thinking">
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+      </div>
+    </div>`;
+  msgs.appendChild(thinkingEl);
+  scrollBottom();
+}
+
+function removeThinking() {
+  if (thinkingEl) { thinkingEl.remove(); thinkingEl = null; }
+  isThinking = false;
+}
+
+function addAIResponse(intent) {
+  const msgs = document.getElementById('messages');
+  const r = responses[intent] || responses.default;
+  const el = document.createElement('div');
+  el.className = 'message';
+  const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  el.innerHTML = `
+    <div class="msg-avatar ai">🏛️</div>
+    <div class="msg-content">
+      <div class="msg-sender">GOVERNMENT ASSISTANT · ${now}</div>
+      <div class="msg-bubble ai">
+        <div>${r.reply}</div>
+        ${r.card ? buildCard(r.card) : ''}
+        ${r.docList ? buildDocList(r.docList) : ''}
+        ${r.suffix ? `<div style="margin-top:12px;">${r.suffix}</div>` : ''}
+        ${r.actions ? buildActions(r.actions) : ''}
+      </div>
+    </div>`;
+  msgs.appendChild(el);
+  scrollBottom();
+}
+
+function scrollBottom() {
+  const msgs = document.getElementById('messages');
+  setTimeout(() => msgs.scrollTop = msgs.scrollHeight, 50);
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function clearChat() {
+  if (!confirm('Clear conversation history?')) return;
+  const msgs = document.getElementById('messages');
+  msgs.innerHTML = '';
+  const welcome = document.createElement('div');
+  welcome.className = 'message';
+  welcome.id = 'welcomeMsg';
+  welcome.innerHTML = `
+    <div class="msg-avatar ai">🏛️</div>
+    <div class="msg-content">
+      <div class="msg-sender">GOVERNMENT ASSISTANT · SESSION CLEARED</div>
+      <div class="msg-bubble ai">Chat- cleared. How can I assist you today?
+        <div class="quick-actions" style="margin-top:12px;">
+          <button class="quick-btn" onclick="sendSuggestion('Check my tax refund status')">Tax Refund</button>
+          <button class="quick-btn" onclick="sendSuggestion('Track my passport application')">Track Application</button>
+          <button class="quick-btn" onclick="sendSuggestion('What social benefits am I eligible for?')">Benefits</button>
+        </div>
+      </div>
+    </div>`;
+  msgs.appendChild(welcome);
+}
+
+function showNotif() {
+  addAIResponse('default');
+}
+</script>
+</body>
+</html>
